@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect - User Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <div class="auth-header">
+        <div class="auth-header-content">
+            <div class="logo">
+                <span class="logo-icon">⚕️</span>
+                <span>CareConnect</span>
+            </div>
+            <p class="tagline">Your Trusted Healthcare Partner</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <!-- Login Form -->
+            <div class="login-box">
+                <h2 class="login-title">Patient Login</h2>
+                <p class="login-subtitle">Welcome back! Please login to your account</p>
+
+                <!-- Error Message Display -->
+                <div id="errorMessage" class="error-alert" style="display: none;">
+                    <span class="alert-icon">⚠️</span>
+                    <span id="errorText"></span>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" onsubmit="handleUserLogin(event)">
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">📧</span>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                class="toggle-password"
+                                onclick="togglePasswordVisibility('password')"
+                                title="Toggle password visibility"
+                            >
+                                👁️
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <!-- Remember Me Checkbox -->
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <label for="rememberMe">Remember me for 30 days</label>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn-login">Login to Account</button>
+                </form>
+
+                <!-- Forgot Password Link -->
+                <div class="auth-links">
+                    <a href="#" class="link-forgot" onclick="handleForgotPassword(event)">Forgot your password?</a>
+                </div>
+
+                <!-- Register Link -->
+                <div class="auth-divider">
+                    <span>New to CareConnect?</span>
+                </div>
+                <a href="#" class="btn-register" onclick="handleRegister(event)">Create Patient Account</a>
+
+                <!-- Admin Login Link -->
+                <div class="auth-divider" style="margin-top: 20px;">
+                    <span>Are you an admin?</span>
+                </div>
+                <a href="admin-login.html" class="btn-admin-login">Admin Login</a>
+            </div>
+
+            <!-- Illustration Section -->
+            <div class="auth-illustration">
+                <div class="illustration-card">
+                    <div class="illustration-emoji">👨‍⚕️</div>
+                    <h3>Secure Healthcare Access</h3>
+                    <p>Manage your health records and appointments securely with CareConnect's advanced encryption.</p>
+                    <div class="illustration-features">
+                        <div class="feature">✓ HIPAA Compliant</div>
+                        <div class="feature">✓ 256-bit Encryption</div>
+                        <div class="feature">✓ 24/7 Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeForgotPasswordModal()">✕</button>
+            <h3>Reset Your Password</h3>
+            <p>Enter your email address and we'll send you instructions to reset your password.</p>
+            
+            <form onsubmit="handlePasswordReset(event)">
+                <div class="form-group">
+                    <label for="resetEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📧</span>
+                        <input 
+                            type="email" 
+                            id="resetEmail" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                </div>
+                <button type="submit" class="btn-login">Send Reset Link</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRegisterModal()">✕</button>
+            <h3>Create Your Account</h3>
+            
+            <form onsubmit="handleRegisterSubmit(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📧</span>
+                        <input 
+                            type="email" 
+                            id="regEmail" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input 
+                            type="password" 
+                            id="regPassword" 
+                            placeholder="Create a password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPhone">Phone Number</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📱</span>
+                        <input 
+                            type="tel" 
+                            id="regPhone" 
+                            placeholder="Enter your phone number"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Demo Credentials Notice -->
+    <div class="demo-notice">
+        <p><strong>Demo Credentials:</strong> Email: patient@careconnect.com | Password: Patient123</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

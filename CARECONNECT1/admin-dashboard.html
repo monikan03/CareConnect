@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page admin-dashboard">
+    <aside class="sidebar">
+        <a class="brand" href="admin-dashboard.html">
+            <span class="brand-mark">C+</span>
+            <span>Admin Panel</span>
+        </a>
+        <nav>
+            <a class="active" href="admin-dashboard.html">Overview</a>
+            <a href="users.html">Users</a>
+            <a href="doctors.html">Doctors</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="departments.html">Departments</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+            <a href="admin-login.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div>
+                <p class="eyebrow">CareConnect Operations</p>
+                <h1>Admin Dashboard</h1>
+            </div>
+            <a class="secondary-btn" href="admin-login.html">Logout</a>
+        </header>
+
+        <section class="summary-grid">
+            <article class="soft-card stat-card"><p>Total users</p><h3 data-count="2450">0</h3><span>+12% this month</span></article>
+            <article class="soft-card stat-card"><p>Total appointments</p><h3 data-count="732">0</h3><span>86 pending review</span></article>
+            <article class="soft-card stat-card"><p>Doctors</p><h3 data-count="128">0</h3><span>18 specializations</span></article>
+            <article class="soft-card stat-card"><p>Reports uploaded</p><h3 data-count="5640">0</h3><span>Today: 42</span></article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel" id="doctors">
+                <div class="section-title">
+                    <h2>Doctors management</h2>
+                    <button class="primary-btn small-btn">Add doctor</button>
+                </div>
+                <div class="doctor-list">
+                    <div><strong>Dr. Rohan Sharma</strong><span>Cardiology</span><button class="text-btn">Edit</button></div>
+                    <div><strong>Dr. Sarah Johnson</strong><span>Neurology</span><button class="text-btn">Edit</button></div>
+                    <div><strong>Dr. Meera Iyer</strong><span>Dermatology</span><button class="text-btn">Edit</button></div>
+                </div>
+            </article>
+
+            <article class="panel" id="stats">
+                <div class="section-title">
+                    <h2>Weekly appointments</h2>
+                    <span class="status-pill">Live UI</span>
+                </div>
+                <canvas id="appointmentsChart" width="520" height="260" aria-label="Appointments chart"></canvas>
+            </article>
+        </section>
+
+        <section class="panel" id="appointments">
+            <div class="section-title">
+                <h2>Appointment management</h2>
+                <button class="secondary-btn small-btn">Export</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Aarav Mehta</td>
+                            <td>Dr. Rohan Sharma</td>
+                            <td>May 25, 2026</td>
+                            <td><span class="status-pill approved">Approved</span></td>
+                            <td><button class="text-btn">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>Priya Nair</td>
+                            <td>Dr. Arjun Rao</td>
+                            <td>May 26, 2026</td>
+                            <td><span class="status-pill pending">Pending</span></td>
+                            <td><button class="text-btn">Review</button></td>
+                        </tr>
+                        <tr>
+                            <td>Kabir Singh</td>
+                            <td>Dr. Nisha Kapoor</td>
+                            <td>May 28, 2026</td>
+                            <td><span class="status-pill pending">Pending</span></td>
+                            <td><button class="text-btn">Review</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

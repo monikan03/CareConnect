@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect - Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <div class="auth-header admin-header">
+        <div class="auth-header-content">
+            <div class="logo">
+                <span class="logo-icon">⚕️</span>
+                <span>CareConnect</span>
+            </div>
+            <p class="tagline">Healthcare Administration Portal</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <!-- Admin Login Form -->
+            <div class="login-box admin-login-box">
+                <div class="admin-badge">🛡️ ADMIN PANEL</div>
+                <h2 class="login-title">Administrator Login</h2>
+                <p class="login-subtitle">Secure access for authorized personnel only</p>
+
+                <!-- Error Message Display -->
+                <div id="errorMessage" class="error-alert" style="display: none;">
+                    <span class="alert-icon">⚠️</span>
+                    <span id="errorText"></span>
+                </div>
+
+                <!-- Admin Login Form -->
+                <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                    <!-- Admin ID/Email Field -->
+                    <div class="form-group">
+                        <label for="adminId">Admin ID / Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🆔</span>
+                            <input 
+                                type="text" 
+                                id="adminId" 
+                                name="adminId" 
+                                placeholder="Enter your admin ID or email"
+                                required
+                            >
+                        </div>
+                        <span class="error-message" id="adminIdError"></span>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="adminPassword" 
+                                name="adminPassword" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                class="toggle-password"
+                                onclick="togglePasswordVisibility('adminPassword')"
+                                title="Toggle password visibility"
+                            >
+                                👁️
+                            </button>
+                        </div>
+                        <span class="error-message" id="adminPasswordError"></span>
+                    </div>
+
+                    <!-- Two-Factor Authentication Checkbox -->
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="enable2FA" name="enable2FA">
+                        <label for="enable2FA">Enable Two-Factor Authentication</label>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn-login btn-admin">Login to Admin Panel</button>
+                </form>
+
+                <!-- Security Notice -->
+                <div class="security-notice">
+                    <p>⚠️ <strong>Security Notice:</strong> All admin activities are logged and monitored for security purposes.</p>
+                </div>
+
+                <!-- Return to User Login -->
+                <div class="auth-divider">
+                    <span>Patient User?</span>
+                </div>
+                <a href="login.html" class="btn-user-login">Back to Patient Login</a>
+            </div>
+
+            <!-- Illustration Section -->
+            <div class="auth-illustration admin-illustration">
+                <div class="illustration-card admin-card">
+                    <div class="illustration-emoji">👨‍💼</div>
+                    <h3>Admin Portal</h3>
+                    <p>Manage hospital operations, staff, and patient records with secure administrative access.</p>
+                    <div class="illustration-features">
+                        <div class="feature">✓ Role-Based Access</div>
+                        <div class="feature">✓ Activity Logging</div>
+                        <div class="feature">✓ Data Security</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Credentials Notice -->
+    <div class="demo-notice">
+        <p><strong>Demo Admin Credentials:</strong> Admin ID: admin@careconnect.com | Password: Admin123</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

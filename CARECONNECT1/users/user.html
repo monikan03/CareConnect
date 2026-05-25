@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareConnect User Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <h2>CareConnect</h2>
+        </div>
+
+        <ul>
+            <li><a href="#"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="#"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+            <li><a href="#"><i class="fa-solid fa-user-doctor"></i> Doctors</a></li>
+            <li><a href="#"><i class="fa-solid fa-file-medical"></i> Health Records</a></li>
+            <li><a href="#"><i class="fa-solid fa-bell"></i> Notifications</a></li>
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Navbar -->
+        <div class="navbar">
+
+            <button id="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search Doctors...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="navbar-right">
+
+                <div class="notification">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>3</span>
+                </div>
+
+                <div class="profile">
+                    <img src="https://i.pravatar.cc/40" alt="">
+                    <h4>Shobha</h4>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+                <h1>Welcome Back 👋</h1>
+                <p>Manage your appointments and health records easily.</p>
+            </div>
+
+            <div class="date-time">
+                <h3 id="date"></h3>
+                <h2 id="clock"></h2>
+            </div>
+
+        </section>
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h2>5</h2>
+                <p>Appointments</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h2>12</h2>
+                <p>Health Reports</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-user-doctor"></i>
+                <h2>24</h2>
+                <p>Doctors Available</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-notes-medical"></i>
+                <h2>8</h2>
+                <p>Prescriptions</p>
+            </div>
+
+        </div>
+
+        <!-- Appointment Section -->
+        <section class="appointment-section">
+
+            <div class="section-title">
+                <h2>Upcoming Appointments</h2>
+                <button class="book-btn" onclick="openModal()">
+                    Book Appointment
+                </button>
+            </div>
+
+            <table>
+
+                <tr>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>Dr. Rahul</td>
+                    <td>Cardiology</td>
+                    <td>20 May 2026</td>
+                    <td><span class="status active">Confirmed</span></td>
+                </tr>
+
+                <tr>
+                    <td>Dr. Priya</td>
+                    <td>Dentist</td>
+                    <td>24 May 2026</td>
+                    <td><span class="status pending">Pending</span></td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- Doctors Section -->
+        <section class="doctors-section">
+
+            <div class="section-title">
+                <h2>Top Doctors</h2>
+            </div>
+
+            <div class="doctor-container">
+
+                <div class="doctor-card">
+                    <img src="https://i.pravatar.cc/100?img=12" alt="">
+                    <h3>Dr. Rahul</h3>
+                    <p>Cardiologist</p>
+                    <button>Consult</button>
+                </div>
+
+                <div class="doctor-card">
+                    <img src="https://i.pravatar.cc/100?img=32" alt="">
+                    <h3>Dr. Priya</h3>
+                    <p>Dentist</p>
+                    <button>Consult</button>
+                </div>
+
+                <div class="doctor-card">
+                    <img src="https://i.pravatar.cc/100?img=45" alt="">
+                    <h3>Dr. Arjun</h3>
+                    <p>Neurologist</p>
+                    <button>Consult</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Health Tips -->
+        <section class="tips-section">
+
+            <div class="section-title">
+                <h2>Health Tips</h2>
+            </div>
+
+            <div class="tips-container">
+
+                <div class="tip-card">
+                    <h3>Drink More Water</h3>
+                    <p>Stay hydrated daily for better health.</p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>Exercise Daily</h3>
+                    <p>30 minutes of exercise improves fitness.</p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>Healthy Food</h3>
+                    <p>Eat balanced meals rich in vitamins.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Appointment Modal -->
+    <div class="modal" id="appointmentModal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+
+            <h2>Book Appointment</h2>
+
+            <form id="appointmentForm">
+
+                <input type="text" id="name" placeholder="Enter Name">
+
+                <input type="email" id="email" placeholder="Enter Email">
+
+                <input type="date" id="dateInput">
+
+                <select id="department">
+                    <option value="">Select Department</option>
+                    <option>Cardiology</option>
+                    <option>Dentist</option>
+                    <option>Neurology</option>
+                </select>
+
+                <button type="submit">Submit</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="scripts.js"></script>
+
+</body>
+
+</html>

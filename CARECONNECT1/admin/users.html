@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect | Users</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page admin-dashboard">
+    <aside class="sidebar">
+        <a class="brand" href="admin-dashboard.html"><span class="brand-mark">C+</span><span>Admin Panel</span></a>
+        <nav>
+            <a href="admin-dashboard.html">Overview</a>
+            <a class="active" href="users.html">Users</a>
+            <a href="doctors.html">Doctors</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="departments.html">Departments</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+            <a href="admin-login.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div><p class="eyebrow">Patient Administration</p><h1>Users</h1></div>
+            <button class="primary-btn small-btn" data-open-modal="userModal">Add User</button>
+        </header>
+
+        <section class="summary-grid compact-summary">
+            <article class="soft-card"><p>Total patients</p><h3 data-count="1250">0</h3><span>+12% this month</span></article>
+            <article class="soft-card"><p>Active accounts</p><h3 data-count="1184">0</h3><span>95% verified</span></article>
+            <article class="soft-card"><p>New today</p><h3 data-count="18">0</h3><span>Registration queue</span></article>
+            <article class="soft-card"><p>Support tickets</p><h3 data-count="7">0</h3><span>Need follow-up</span></article>
+        </section>
+
+        <section class="panel">
+            <div class="section-title">
+                <h2>Registered users</h2>
+                <input class="table-search" type="search" placeholder="Search users..." data-table-search="usersTable">
+            </div>
+            <div class="table-wrap">
+                <table id="usersTable">
+                    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td>Aarav Mehta</td><td>aarav.mehta@example.com</td><td>9876543210</td><td><span class="status-pill approved">Active</span></td><td><button class="text-btn">View</button></td></tr>
+                        <tr><td>Priya Nair</td><td>priya.nair@example.com</td><td>9123456780</td><td><span class="status-pill approved">Active</span></td><td><button class="text-btn">View</button></td></tr>
+                        <tr><td>Kabir Singh</td><td>kabir.singh@example.com</td><td>9012345678</td><td><span class="status-pill pending">Pending</span></td><td><button class="text-btn">Review</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="userModal">
+        <form class="modal-card">
+            <button class="modal-close" type="button" data-close-modal>&times;</button>
+            <h2>Add User</h2>
+            <label>Full name<input type="text" placeholder="Patient name" required></label>
+            <label>Email<input type="email" placeholder="patient@example.com" required></label>
+            <label>Phone<input type="tel" placeholder="9876543210" required></label>
+            <button class="primary-btn" type="submit">Save User</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

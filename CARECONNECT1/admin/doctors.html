@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect | Doctors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page admin-dashboard">
+    <aside class="sidebar">
+        <a class="brand" href="admin-dashboard.html"><span class="brand-mark">C+</span><span>Admin Panel</span></a>
+        <nav>
+            <a href="admin-dashboard.html">Overview</a><a href="users.html">Users</a><a class="active" href="doctors.html">Doctors</a>
+            <a href="appointments.html">Appointments</a><a href="departments.html">Departments</a><a href="reports.html">Reports</a><a href="settings.html">Settings</a><a href="admin-login.html">Logout</a>
+        </nav>
+    </aside>
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div><p class="eyebrow">Clinical Team</p><h1>Doctors</h1></div>
+            <button class="primary-btn small-btn" data-open-modal="doctorModal">Add Doctor</button>
+        </header>
+        <section class="card-grid">
+            <article class="staff-card"><div class="avatar">RS</div><h3>Dr. Rohan Sharma</h3><p>Cardiology</p><span class="status-pill approved">Online</span></article>
+            <article class="staff-card"><div class="avatar">SJ</div><h3>Dr. Sarah Johnson</h3><p>Neurology</p><span class="status-pill approved">Online</span></article>
+            <article class="staff-card"><div class="avatar">MI</div><h3>Dr. Meera Iyer</h3><p>Dermatology</p><span class="status-pill pending">In appointment</span></article>
+            <article class="staff-card"><div class="avatar">AR</div><h3>Dr. Arjun Rao</h3><p>General Medicine</p><span class="status-pill approved">Online</span></article>
+        </section>
+        <section class="panel">
+            <div class="section-title"><h2>Doctor schedule</h2><input class="table-search" type="search" placeholder="Search doctors..." data-table-search="doctorsTable"></div>
+            <div class="table-wrap">
+                <table id="doctorsTable">
+                    <thead><tr><th>Doctor</th><th>Department</th><th>Available</th><th>Fee</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td>Dr. Rohan Sharma</td><td>Cardiology</td><td>Mon-Fri, 10 AM - 2 PM</td><td>Rs. 900</td><td><button class="text-btn">Edit</button></td></tr>
+                        <tr><td>Dr. Sarah Johnson</td><td>Neurology</td><td>Tue-Sat, 11 AM - 4 PM</td><td>Rs. 1100</td><td><button class="text-btn">Edit</button></td></tr>
+                        <tr><td>Dr. Meera Iyer</td><td>Dermatology</td><td>Mon, Wed, Fri</td><td>Rs. 700</td><td><button class="text-btn">Edit</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <div class="modal" id="doctorModal"><form class="modal-card"><button class="modal-close" type="button" data-close-modal>&times;</button><h2>Add Doctor</h2><label>Name<input required placeholder="Doctor name"></label><label>Specialization<input required placeholder="Cardiology"></label><label>Email<input type="email" required placeholder="doctor@careconnect.com"></label><button class="primary-btn">Save Doctor</button></form></div>
+    <script src="script.js"></script>
+</body>
+</html>

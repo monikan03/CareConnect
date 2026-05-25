@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect | Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page admin-dashboard">
+    <aside class="sidebar"><a class="brand" href="admin-dashboard.html"><span class="brand-mark">C+</span><span>Admin Panel</span></a><nav><a href="admin-dashboard.html">Overview</a><a href="users.html">Users</a><a href="doctors.html">Doctors</a><a href="appointments.html">Appointments</a><a href="departments.html">Departments</a><a class="active" href="reports.html">Reports</a><a href="settings.html">Settings</a><a href="admin-login.html">Logout</a></nav></aside>
+    <main class="dashboard-main">
+        <header class="dashboard-topbar"><div><p class="eyebrow">Medical Documents</p><h1>Reports</h1></div><button class="primary-btn small-btn" data-open-modal="reportModal">Upload Report</button></header>
+        <section class="summary-grid compact-summary">
+            <article class="soft-card"><p>Total reports</p><h3 data-count="5640">0</h3><span>Secure records</span></article>
+            <article class="soft-card"><p>Pending review</p><h3 data-count="42">0</h3><span>Doctor notes needed</span></article>
+            <article class="soft-card"><p>Reviewed</p><h3 data-count="5310">0</h3><span>94% complete</span></article>
+            <article class="soft-card"><p>Uploaded today</p><h3 data-count="28">0</h3><span>New documents</span></article>
+        </section>
+        <section class="panel">
+            <div class="section-title"><h2>Report library</h2><input class="table-search" type="search" placeholder="Search reports..." data-table-search="reportsTable"></div>
+            <div class="table-wrap">
+                <table id="reportsTable">
+                    <thead><tr><th>Patient</th><th>Report</th><th>Type</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td>Aarav Mehta</td><td>Annual Blood Panel</td><td>Blood Test</td><td>May 18, 2026</td><td><span class="status-pill pending">Pending</span></td><td><button class="text-btn">Open</button></td></tr>
+                        <tr><td>Priya Nair</td><td>ECG Screening</td><td>ECG</td><td>May 17, 2026</td><td><span class="status-pill approved">Reviewed</span></td><td><button class="text-btn">Open</button></td></tr>
+                        <tr><td>Kabir Singh</td><td>Chest X-Ray</td><td>X-Ray</td><td>May 16, 2026</td><td><span class="status-pill pending">Pending</span></td><td><button class="text-btn">Open</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <div class="modal" id="reportModal"><form class="modal-card"><button class="modal-close" type="button" data-close-modal>&times;</button><h2>Upload Report</h2><label>Patient<input required placeholder="Patient name"></label><label>Report name<input required placeholder="Blood Test Report"></label><label>File<input type="file"></label><button class="primary-btn">Save Report</button></form></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect | Settings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page admin-dashboard">
+    <aside class="sidebar"><a class="brand" href="admin-dashboard.html"><span class="brand-mark">C+</span><span>Admin Panel</span></a><nav><a href="admin-dashboard.html">Overview</a><a href="users.html">Users</a><a href="doctors.html">Doctors</a><a href="appointments.html">Appointments</a><a href="departments.html">Departments</a><a href="reports.html">Reports</a><a class="active" href="settings.html">Settings</a><a href="admin-login.html">Logout</a></nav></aside>
+    <main class="dashboard-main">
+        <header class="dashboard-topbar"><div><p class="eyebrow">System Preferences</p><h1>Settings</h1></div><button class="primary-btn small-btn" id="saveSettings">Save Changes</button></header>
+        <section class="settings-grid">
+            <article class="panel">
+                <h2>Hospital profile</h2>
+                <form class="settings-form">
+                    <label>Hospital name<input value="CareConnect Medical Center"></label>
+                    <label>Support email<input value="support@careconnect.com"></label>
+                    <label>Contact number<input value="+91 98765 43210"></label>
+                </form>
+            </article>
+            <article class="panel">
+                <h2>Notifications</h2>
+                <label class="switch-row"><span>Email appointment alerts</span><input type="checkbox" checked></label>
+                <label class="switch-row"><span>SMS medicine reminders</span><input type="checkbox" checked></label>
+                <label class="switch-row"><span>Weekly admin summary</span><input type="checkbox"></label>
+            </article>
+            <article class="panel">
+                <h2>Security</h2>
+                <label class="switch-row"><span>Two-factor authentication</span><input type="checkbox" checked></label>
+                <label class="switch-row"><span>Auto logout after inactivity</span><input type="checkbox" checked></label>
+                <label class="switch-row"><span>Restrict report downloads</span><input type="checkbox"></label>
+            </article>
+            <article class="panel">
+                <h2>Appearance</h2>
+                <div class="theme-options">
+                    <button class="theme-dot blue active-theme" type="button"></button>
+                    <button class="theme-dot teal" type="button"></button>
+                    <button class="theme-dot navy" type="button"></button>
+                </div>
+                <p class="muted-text">Theme controls are frontend placeholders for your project demo.</p>
+            </article>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

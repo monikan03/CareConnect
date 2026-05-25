@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect | Departments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page admin-dashboard">
+    <aside class="sidebar"><a class="brand" href="admin-dashboard.html"><span class="brand-mark">C+</span><span>Admin Panel</span></a><nav><a href="admin-dashboard.html">Overview</a><a href="users.html">Users</a><a href="doctors.html">Doctors</a><a href="appointments.html">Appointments</a><a class="active" href="departments.html">Departments</a><a href="reports.html">Reports</a><a href="settings.html">Settings</a><a href="admin-login.html">Logout</a></nav></aside>
+    <main class="dashboard-main">
+        <header class="dashboard-topbar"><div><p class="eyebrow">Hospital Units</p><h1>Departments</h1></div><button class="primary-btn small-btn" data-open-modal="departmentModal">Add Department</button></header>
+        <section class="card-grid">
+            <article class="department-card"><span>Heart</span><h3>Cardiology</h3><p>14 doctors, 320 patients</p><div class="progress"><span style="width: 78%"></span></div></article>
+            <article class="department-card"><span>Brain</span><h3>Neurology</h3><p>9 doctors, 210 patients</p><div class="progress"><span style="width: 62%"></span></div></article>
+            <article class="department-card"><span>Skin</span><h3>Dermatology</h3><p>7 doctors, 180 patients</p><div class="progress"><span style="width: 48%"></span></div></article>
+            <article class="department-card"><span>Care</span><h3>General Medicine</h3><p>18 doctors, 540 patients</p><div class="progress"><span style="width: 86%"></span></div></article>
+        </section>
+        <section class="panel"><div class="section-title"><h2>Department performance</h2><span class="status-pill">Monthly</span></div><canvas id="appointmentsChart" width="520" height="260"></canvas></section>
+    </main>
+    <div class="modal" id="departmentModal"><form class="modal-card"><button class="modal-close" type="button" data-close-modal>&times;</button><h2>Add Department</h2><label>Department name<input required placeholder="Orthopedics"></label><label>Head doctor<input required placeholder="Dr. Name"></label><button class="primary-btn">Save Department</button></form></div>
+    <script src="script.js"></script>
+</body>
+</html>
